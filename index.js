@@ -1,10 +1,11 @@
 const agora = new Date();
 const diasem = agora.getDay();
-const dia = agora.getDate();
-const mes = agora.getMonth() + 1;
-const ano = agora.getFullYear();
+const dia = String(agora.getDate()).padStart(2, '0');
+const mes = String(agora.getMonth() + 1).padStart(2, '0');
+const ano = String(agora.getFullYear()).padStart(2, '0');
 const hora = agora.getHours();
 const min = agora.getMinutes();
+const segs = agora.getSeconds();
 // Pega todas as informações necessarias e as põe em um const, que garante que elas são imutáveis.
 
 switch(diasem){ // Muda o que será mostrado no terminal, dependendo do dia da semana.
@@ -30,4 +31,4 @@ switch(diasem){ // Muda o que será mostrado no terminal, dependendo do dia da s
         console.log('Hoje é Sábado.');
 }
 
-console.log(`${dia}/${mes}/${ano}, ${hora}:${min} no horário de Brasília.`)
+console.log(`${dia}/${mes}/${ano}, ${hora}:${min}:${segs} no horário de Brasília.`)
